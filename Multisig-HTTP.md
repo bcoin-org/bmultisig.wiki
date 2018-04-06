@@ -14,3 +14,58 @@ Multisig wallet uses cosigner `token`s for authentication cosigner of the wallet
 *POST /multisig/join* - will check `joinKey`. (See below).
 
 *GET /multisig* and *DEL /multisig/:id* can be requested only with admin `token`.
+
+
+### Additional API Endpoints
+#### GET /multisig (Admin Only)
+This will return list of the available multisig wallets
+```js
+await client.getWallets(); // returns [ "mswallet1", "mswallet2" ]
+```
+HTTP Response
+```
+{ wallets: [ "mswallet1", "mswallet2" ]
+```
+
+#### PUT /multisig/:id
+Create multisig wallet
+
+Params:
+```js
+// id -- wallet name
+{ // Create 2-of-3 multisig wallet
+  n: 3, // Total number of cosigners
+  m: 2, // Number of signatures required to sign transaction
+  witness: true, // if witness is enabled for this wallet [default=true]
+  //  Xpub of the wallet creator
+  xpub: "rpubKBAFN1UW89HZFE3uvd4L5MyxCJwLC2RsYMFPFGmaKwGnXMVfNCCijt5gej8FTsMmwGV46Jq8kz6F7aqufNceFNt8LuGwXuuNJBrxNqXU2E18"
+  cosignerName: "cosigner1", // Name of the cosigner
+  cosignerPath: "m/44'/3'/0'" // Extra data, if you want to store your XPUB path on the server
+}
+```
+
+```js
+  await client.createWallet('name-of-wallet', { ...options });
+```
+
+HTTP Response:
+```js
+{
+  network: "main", // Network of the wallet (e.g. 'main')
+  wid: 1, // Wallet id
+  m: 2,
+  n: 3,
+  initialized: false, // returns true if all cosigners joined
+  // joinKey must be shared with other cosigners, this will be used when joining wallet.
+  joinKey: '7aaba14912923138d3b6031b6dcf27d73b99c62c215d536f1d23bf3d54f36ae6',
+  balance: null, // number when initialized
+  cosigners: // list of joined cosigners
+   [ { id: 0, // id of the cosigner
+       name: 'cosigner1', // name
+       path: '', // path
+       tokenDepth: 0, // generated tokens
+       // This token will be used as cosigner `token`.
+       token: '508d6486aef2ea2c63f1ecbe5f56697ed157eb4b95b1b8b2a80db1443b94d19a' } ],
+  account: null // Account is only included when you request getWallet
+}
+```
