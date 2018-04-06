@@ -71,7 +71,7 @@ HTTP Response:
 }
 ```
 
-#### POST /:id/join
+#### POST /multisig/:id/join
 Join the wallet, you will need `joinKey` from the wallet creator.
 
 Params:
@@ -111,7 +111,7 @@ HTTP Response
   account: null }
 ```
 
-#### GET /:id/name-of-wallet
+#### GET /multisig/:id/name-of-wallet
 Get the wallet info. *Cosigner authentication*.
 
 Query Params:
@@ -153,3 +153,96 @@ HTTP Response:
         'rpubKBAUjQ5j6FNZveAkDdHeuq8cKxpehKTVyGZrNGNyXCpGL7pwfjSSHsUEQY1NEDrvrBzMGP4yaHdgLhHXZDipVc8kCidFEK78e235C4EZeLu4' ],
      balance: { tx: 0, coin: 0, unconfirmed: 0, confirmed: 0 } } }
 ```
+
+#### DELETE /multisig/:id/name-of-wallet
+Delete wallet. *Admin Only*
+
+```js
+await client.removeWallet('name-of-wallet'); // true/false
+```
+
+```js
+{
+  success: true
+}
+```
+
+### POST /multisig/:id/create
+Create transaction without signing and locking coins.
+
+See TXOptioins in bcoin docs.
+
+```js
+await client.createTX(id, options)
+```
+
+#### POST /multisig/:id/retoken
+This will generate new token for the cosigner and invalidate previous cosigner token.
+*Cosigner authentication.*
+
+```
+await client.retoken(id);
+```
+
+#### GET /multisig/proposal
+List existing proposals. *Cosigner authentication.*
+
+Query Params:
+```
+{
+  pending: true // when true, this will only list pending proposals [default=true]
+}
+```
+
+```js
+await client.getProposals(id, true);
+```
+
+HTTP Response:
+```
+{
+  proposals: [{
+    name: 'proposal1',
+    tx: null,
+    author: { id: 1, name: 'cosigner2' },
+    approvals: [],
+    rejections: [],
+    m: 2,
+    n: 2,
+    statusCode: 0,
+    statusMessage: 'Proposal is in progress.'
+  }]
+}
+```
+
+#### PUT /:id/proposal/:name
+Create proposal. *Cosigner authentication.*
+After creating proposal, you still need to approve it.
+
+Params:
+```js
+// id - name of the wallet
+// name -  name of the proposal
+{
+  ...TXOptions // see create transaction
+}
+```
+
+```js
+await client.createProposal(id, name, txoptions);
+```
+
+HTTP Response:
+```js
+{ name: 'proposal1',
+  // raw transaction
+  tx: '0100000000010149c0e7e924fd8280b7fcf52533fb71500197a6828c01aedad4cbd31611e1f3db0000000000ffffffff01b4d2f505000000001976a9149cc298fd6e5e4801d406616f053b34d0f876680488ac040000004752210241b400d9df32fc2ae2689a286e64b31f44f7ad82ff5b628bd55d4f00fdc96a412103149c51b06705a4f04d8a9adad68302bc14335f9164bebe87343849d78a1ecf5752ae00000000',
+  author: { id: 1, name: 'cosigner2' },
+  approvals: [],
+  rejections: [],
+  m: 2,
+  n: 2,
+  statusCode: 0,
+  statusMessage: 'Proposal is in progress.' }
+```
+
