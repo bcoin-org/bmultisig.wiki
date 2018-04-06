@@ -363,7 +363,7 @@ HTTP Response:
 ```
 
 #### POST /:id/proposal/:name/reject
-Reject signature. *Cosigner authentication.*
+Reject proposal. *Cosigner authentication.*
 
 When there are sufficient rejections (Not enough cosigners left to sign transaction)
 proposal will get rejected and locked coins will be released.
