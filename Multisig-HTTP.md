@@ -167,7 +167,7 @@ await client.removeWallet('name-of-wallet'); // true/false
 }
 ```
 
-### POST /multisig/:id/create
+#### POST /multisig/:id/create
 Create transaction without signing and locking coins.
 
 See TXOptioins in bcoin docs.
@@ -184,7 +184,7 @@ This will generate new token for the cosigner and invalidate previous cosigner t
 await client.retoken(id);
 ```
 
-#### GET /multisig/proposal
+#### GET /multisig/:id/proposal
 List existing proposals. *Cosigner authentication.*
 
 Query Params:
@@ -245,4 +245,3 @@ HTTP Response:
   statusCode: 0,
   statusMessage: 'Proposal is in progress.' }
 ```
-
