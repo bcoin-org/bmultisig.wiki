@@ -217,7 +217,9 @@ HTTP Response:
 
 #### PUT /:id/proposal/:name
 Create proposal. *Cosigner authentication.*
-After creating proposal, you still need to approve it.
+After creating proposal, you still need to approve it.  
+This will lock coins, so these coins won't be used for
+create TX or another proposal creation.
 
 Params:
 ```js
@@ -292,8 +294,7 @@ HTTP Response:
     rate: 34857,
     mtime: 1523045899,
     version: 1,
-    inputs: [
-    {
+    inputs: [{
       prevout: {
         hash: '869552fa81c42bd68ae47359d90ff5dab8b4c39fe234283ee6915347ee4327fd',
         index: 0
@@ -326,5 +327,62 @@ HTTP Response:
     nested: false
   }],
   scripts: [ '522102686baa579ed2c7bb0f8e77e7df27995fb92a3b4272cd1e9dcf27c98e724036d62103fd4394fe0f4461bb268b91fbf2bc1a1fd53c65869db7a42748cb926f74e87d9852ae' ]
+}
+```
+
+#### POST /:id/proposal/:name/approve
+Approve with signed transaction. *Cosigner authentication.*
+
+*Note: This won't check for signatures until all cosigners sign.*
+*In future update, this will only accept signatures and verify it before accepting.*
+
+Params:
+```js
+{
+  tx: 'hex.' // signed raw transaction
+}
+```
+
+```js
+await client.approveProposal(id, name, rawtx);
+```
+
+HTTP Response:
+```
+{
+  name: 'proposal2',
+  tx: '01000000000101b264aed324908b2c0bd1e315befd5293eef0b752c312271a38b4d894665ca7ff0000000000ffffffff01b4d2f505000000001976a914ba26584893a333c9d0756eb5fdd8dcb8733aabd488ac040000483045022100ade43008ebf34f2ef3b0614e0f46ef2190e39770f63348af14cf1f2608f620ad02203104f702022e89aa7946781af55c8b1d217b73026bd362627a274683267fd16c0147522102ecda4b44c0006c4f08348f58ffd97db67758a92f46c10fdcb0142f9e77b1027f21032b57f6bb99292183af7779b5855fd099f482e0109a56d3984e29f5ac4f4c936a52ae00000000',
+  author: { id: 0, name: 'cosigner1' },
+  approvals: [ { id: 0, name: 'cosigner1' } ],
+  rejections: [],
+  m: 2,
+  n: 2,
+  statusCode: 0,
+  statusMessage: 'Proposal is in progress.'
+}
+```
+
+#### POST /:id/proposal/:name/reject
+Reject signature. *Cosigner authentication.*
+
+When there are sufficient rejections (Not enough cosigners left to sign transaction)
+proposal will get rejected and locked coins will be released.
+
+```js
+await client.rejectProposal(id, name);
+```
+
+HTTP Response
+```js
+{
+  name: 'proposal1',
+  tx: null,
+  author: { id: 1, name: 'cosigner2' },
+  approvals: [],
+  rejections: [ { id: 0, name: 'cosigner1' } ],
+  m: 2,
+  n: 2,
+  statusCode: 2,
+  statusMessage: 'Cosigners rejected the proposal.'
 }
 ```
