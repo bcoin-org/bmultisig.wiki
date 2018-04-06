@@ -91,10 +91,10 @@ await client.join('name-of-wallet', { ...options });
 ```
 
 HTTP Response
-```
+```js
 { network: 'regtest',
   wid: 1,
-  id: 'test',
+  id: 'name-of-wallet',
   m: 2,
   n: 2,
   initialized: true,
@@ -109,4 +109,47 @@ HTTP Response
        // This token will be used as cosigner `token`.
        token: 'b52a42944c67a29a194bda60efaf781e2f723b51ada7694c4f614025002ddc66' } ],
   account: null }
+```
+
+#### GET /:id/name-of-wallet
+Get the wallet info. *Cosigner authentication*.
+
+Query Params:
+```js
+{
+  details: true // If we want account details e.g. address
+}
+```
+
+```js
+await client.getInfo('name-of-wallet', true);
+```
+
+HTTP Response:
+```js
+{ network: 'regtest',
+  wid: 1,
+  id: 'name-of-wallet',
+  m: 2,
+  n: 2,
+  initialized: true,
+  joinKey: null,
+  balance: { tx: 0, coin: 0, unconfirmed: 0, confirmed: 0 },
+  cosigners: [ { id: 0, name: 'cosigner1' }, { id: 1, name: 'cosigner2' } ],
+  account:
+   { initialized: true,
+     watchOnly: true,
+     witness: true,
+     receiveDepth: 1,
+     changeDepth: 1,
+     nestedDepth: 1,
+     lookahead: 10,
+     receiveAddress: 'rb1qx6453vk949uu9ffzwym9q6phxmtuvr4d50tgrynur0fc62hft8esqtzqr9',
+     changeAddress: 'rb1q4skzgvd2k84y3vxawwjp0kse4pgsfkuq7uvhcvvhhtu2hdrfwypqkd3v7e',
+     nestedAddress: 'GceX7YpsubJbspvHuEzUzGKPDa6GkKvVCv',
+     // xpubs of cosigners (sorted).
+     keys:
+      [ 'rpubKBBZkjs33CCjSgy6ZskpSvauKDZ84r7TZp2LJfnU8EZUxjBMMEbbLqUjPznajCssDd9yN1Tnz8G2VfZFn8nQEd4nRDkkrF3d36BsoKkZ3nGP',
+        'rpubKBAUjQ5j6FNZveAkDdHeuq8cKxpehKTVyGZrNGNyXCpGL7pwfjSSHsUEQY1NEDrvrBzMGP4yaHdgLhHXZDipVc8kCidFEK78e235C4EZeLu4' ],
+     balance: { tx: 0, coin: 0, unconfirmed: 0, confirmed: 0 } } }
 ```
