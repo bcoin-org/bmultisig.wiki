@@ -20,11 +20,11 @@ Multisig wallet uses cosigner `token`s for authentication cosigner of the wallet
 #### GET /multisig (Admin Only)
 This will return list of the available multisig wallets
 ```js
-await client.getWallets(); // returns [ "mswallet1", "mswallet2" ]
+await client.getWallets(); // returns [ 'mswallet1', 'mswallet2' ]
 ```
 HTTP Response
 ```
-{ wallets: [ "mswallet1", "mswallet2" ]
+{ wallets: [ 'mswallet1', 'mswallet2' ]
 ```
 
 #### PUT /multisig/:id
@@ -38,20 +38,21 @@ Params:
   m: 2, // Number of signatures required to sign transaction
   witness: true, // if witness is enabled for this wallet [default=true]
   //  Xpub of the wallet creator
-  xpub: "rpubKBAFN1UW89HZFE3uvd4L5MyxCJwLC2RsYMFPFGmaKwGnXMVfNCCijt5gej8FTsMmwGV46Jq8kz6F7aqufNceFNt8LuGwXuuNJBrxNqXU2E18"
-  cosignerName: "cosigner1", // Name of the cosigner
-  cosignerPath: "m/44'/3'/0'" // Extra data, if you want to store your XPUB path on the server
+  xpub: 
+'rpubKBAFN1UW89HZFE3uvd4L5MyxCJwLC2RsYMFPFGmaKwGnXMVfNCCijt5gej8FTsMmwGV46Jq8kz6F7aqufNceFNt8LuGwXuuNJBrxNqXU2E18'
+  cosignerName: 'cosigner1', // Name of the cosigner
+  cosignerPath: 'm/44\'/3\'/0\'' // Extra data, if you want to store your XPUB path on the server
 }
 ```
 
 ```js
-  await client.createWallet('name-of-wallet', { ...options });
+await client.createWallet('name-of-wallet', { ...options });
 ```
 
 HTTP Response:
 ```js
 {
-  network: "main", // Network of the wallet (e.g. 'main')
+  network: 'regtest', // Network of the wallet (e.g. 'main')
   wid: 1, // Wallet id
   m: 2,
   n: 3,
@@ -68,4 +69,44 @@ HTTP Response:
        token: '508d6486aef2ea2c63f1ecbe5f56697ed157eb4b95b1b8b2a80db1443b94d19a' } ],
   account: null // Account is only included when you request getWallet
 }
+```
+
+#### POST /:id/join
+Join the wallet, you will need `joinKey` from the wallet creator.
+
+Params:
+```js
+// id - wallet name
+{
+  cosignerName: 'cosigner2', // see wallet creation
+  cosignerPath: 'm/44'/3'/0',
+  joinKey: '7aaba14912923138d3b6031b6dcf27d73b99c62c215d536f1d23bf3d54f36ae6',
+  // xpub of the cosigner
+  xpub: 'rpubKBApV5icPgVjYtNVpTnn5eTCsDUmQCc6uSGEbzPZmV852k5nbuk4KcgLfeZMFUDjMdXwH4c26rNhwjwz3JKqRhkUJ1vJ5nWEno661egVhko9'
+}
+```
+
+```js
+await client.join('name-of-wallet', { ...options });
+```
+
+HTTP Response
+```
+{ network: 'regtest',
+  wid: 1,
+  id: 'test',
+  m: 2,
+  n: 2,
+  initialized: true,
+  joinKey: null,
+  balance: null,
+  cosigners:
+   [ { id: 0, name: 'cosigner1' }, // You only receive id and name of other cosigners.
+     { id: 1,
+       name: 'cosigner2',
+       path: '',
+       tokenDepth: 0,
+       // This token will be used as cosigner `token`.
+       token: 'b52a42944c67a29a194bda60efaf781e2f723b51ada7694c4f614025002ddc66' } ],
+  account: null }
 ```
