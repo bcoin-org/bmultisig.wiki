@@ -245,3 +245,86 @@ HTTP Response:
   statusCode: 0,
   statusMessage: 'Proposal is in progress.' }
 ```
+
+
+#### GET /multisig/:id/proposal/:name
+Get proposal by name. *Cosigner authentication.*
+
+```js
+await client.getProposalInfo(id, name);
+```
+
+HTTP Response:
+```js
+{ name: 'proposal1',
+  tx: null,
+  author: { id: 1, name: 'cosigner2' },
+  approvals: [],
+  rejections: [],
+  m: 2,
+  n: 2,
+  statusCode: 0,
+  statusMessage: 'Proposal is in progress.' }
+```
+
+#### GET /multisig/:id/proposal/:name/tx
+Get transaction details of the proposal. *Cosigner authentication.*
+
+Query Params:
+```js
+{
+  path: true, // return paths used for each input
+  scripts: true // return pubScripts
+}
+```
+
+```js
+await client.getProposalMTX(id, name, options);
+```
+
+HTTP Response:
+```js
+{
+  tx: {
+   hash: '0b26d5b1a3c8192ec6d069f5a5ebf25f2ed2751422da3c5f4117c421e763cdc3',
+    witnessHash: '71915e434f807f2673e35ccbb8fd4e77ea5180d34b5a18697409b4456398d604',
+    fee: 3660,
+    rate: 34857,
+    mtime: 1523045899,
+    version: 1,
+    inputs: [
+    {
+      prevout: {
+        hash: '869552fa81c42bd68ae47359d90ff5dab8b4c39fe234283ee6915347ee4327fd',
+        index: 0
+      },
+      script: '',
+      witness: '04000000475221024be129059a32141c9257ce43ef5ac149af3953466ce846f0d1c2912b1e3885e7210291466e9fdd4988ca206365708c4c25169e1c013c0224fcc4faa40368e187d07552ae',
+      sequence: 4294967295,
+      coin: {
+        version: 1,
+        height: 1,
+        value: 100000000,
+        script: '0020ef4c21ffa707ab0018183f5b403de82f60d63391fd3d03e8a3cae1410ff86c18',
+        address: 'rb1qaaxzrla8q74sqxqc8ad5q00g9asdvvu3l57s869rets5zrlcdsvqexnwp4',
+        coinbase: false
+      }
+    }],
+    outputs: [{
+      value: 99996340,
+      script: '76a914bd8e6080878cb4dbe663069f3ddab04cd951d06e88ac',
+       address: 'RSZUMJAN76rgZZf3b6i4ZY5x765T72ee8d'
+    }],
+    locktime: 0,
+    hex: '010000000001014f632c2f4f8086e6a63c661f257496c3b8fb9ad056fa8b6729591ed5aa94d1580000000000ffffffff01b4d2f505000000001976a914bebd64943795a630a71d28c5f26fbea008aa932388ac04000000475221026423afc9eeed650bc603c6ce1b246d061df8cbe631ab173352fc9c32181e314a21035d4ae0552ef39689efb58ea57b6044b46fe4292663ee21d2071d3e3245ad2e4b52ae00000000'
+  },
+  paths: [{
+    branch: 0,
+    index: 2,
+    receive: true,
+    change: false,
+    nested: false
+  }],
+  scripts: [ '522102686baa579ed2c7bb0f8e77e7df27995fb92a3b4272cd1e9dcf27c98e724036d62103fd4394fe0f4461bb268b91fbf2bc1a1fd53c65869db7a42748cb926f74e87d9852ae' ]
+}
+```
