@@ -5,7 +5,11 @@ List of events:
  - `proposal created` - when someone in the wallet creates a proposal.
  - `proposal approved` - when proposal is approved partially or fully.
  - `proposal rejected` - when proposal is rejected either by other cosigner or
-other reasons, such as Double spend or final tx Verification failure. 
+other reasons, such as double spend or final tx verification failure.
+
+## Authorization
+Admin clients can subscribe to any wallet and use admin token for that.
+For normal wallet users you need to have `cosignerToken`.
 
 ## client example
 
@@ -38,5 +42,28 @@ other reasons, such as Double spend or final tx Verification failure.
   });
 
   await client.open();
+```
+
+```javascript
+  // or wallet
+  const wallet = client.wallet(wid, cosignerToken);
+
+  await client.open()
+  await wallet.open(); // this will subscribe to events.
+
+  wallet.on('join', cosigner => {
+   // ..
+  });
 
 ```
+
+## `join` event
+When someone joins wallet all subscribed users will get notified by `join` event
+and it will include cosigner who joined.
+
+Args: `cosigner`.
+```json
+{
+  id: 0,
+  name: 'cosignerName'
+}
