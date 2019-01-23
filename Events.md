@@ -61,7 +61,6 @@ For normal wallet users you need to have `cosignerToken`.
 When someone joins wallet all subscribed users will get notified by `join` event
 and it will include cosigner who joined.
 
-Args: `cosigner`.
 ```json
 {
   "id": 0,
@@ -72,7 +71,6 @@ Args: `cosigner`.
 ## `proposal created`
 When someone creates a proposal.
 
-args: proposal
 ```json
 {
   "id": 0,
@@ -94,5 +92,98 @@ args: proposal
   "n": 2,
   "statusCode": 0,
   "statusMessage": "Proposal is in progress."
+}
+```
+
+## `proposal approved`
+This event will be called when someone approves proposal, whether it's first signature
+or last one (which will finalize).  
+
+NOTE: `proposal.tx` will only be available when proposal is finalized.
+
+ - `proposal` - proposal that was approved. (or partially approved)
+ - `cosigner` - cosigner that approved proposal.
+
+```json
+{
+  "proposal": {
+    "id": 1,
+    "memo": "Proposal memo",
+    "tx": null,
+    "author": 0,
+    "authorDetails": {
+      "id": 0,
+      "name": "cosigner1"
+    },
+    "approvals": [
+      0
+    ],
+    "rejections": [],
+    "cosignerApprovals": [
+      {
+        "id": 0,
+        "name": "cosigner1"
+      }
+    ],
+    "cosignerRejections": [],
+    "createdAt": 1548267680,
+    "rejectedAt": null,
+    "approvedAt": null,
+    "m": 2,
+    "n": 2,
+    "statusCode": 0,
+    "statusMessage": "Proposal is in progress."
+  },
+  "cosigner": {
+    "id": 0,
+    "name": "cosigner1"
+  }
+}
+```
+
+## `proposal rejected`
+This event can be emitted for couple of reasons:
+ - Other cosigner rejected proposal. (Can be partial)
+ - Transaction in proposal was double spent.
+ - After final approval transaction was incorrect. (verification failure)
+
+Returns:
+  - `proposal` - proposal that was rejected. (or partially rejected)
+  - `cosigner` - cosigner that rejected transaction (if any) - can be null.
+
+```json
+{
+  "proposal": {
+    "id": 0,
+    "memo": "proposal1",
+    "tx": null,
+    "author": 1,
+    "authorDetails": {
+      "id": 1,
+      "name": "cosigner2"
+    },
+    "approvals": [],
+    "rejections": [
+      0
+    ],
+    "cosignerApprovals": [],
+    "cosignerRejections": [
+      {
+        "id": 0,
+        "name": "cosigner1"
+      }
+    ],
+    "createdAt": 1548268334,
+    "rejectedAt": 1548268334,
+    "approvedAt": null,
+    "m": 2,
+    "n": 2,
+    "statusCode": 2,
+    "statusMessage": "Cosigners rejected the proposal."
+  },
+  "cosigner": {
+    "id": 0,
+    "name": "cosigner1"
+  }
 }
 ```
