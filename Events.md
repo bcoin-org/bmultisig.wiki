@@ -57,6 +57,8 @@ For normal wallet users you need to have `cosignerToken`.
 
 ```
 
+
+# Event Reponses
 ## `join`
 When someone joins wallet all subscribed users will get notified by `join` event
 and it will include cosigner who joined.
