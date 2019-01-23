@@ -57,13 +57,42 @@ For normal wallet users you need to have `cosignerToken`.
 
 ```
 
-## `join` event
+## `join`
 When someone joins wallet all subscribed users will get notified by `join` event
 and it will include cosigner who joined.
 
 Args: `cosigner`.
 ```json
 {
-  id: 0,
-  name: 'cosignerName'
+  "id": 0,
+  "name": "cosignerName"
 }
+```
+
+## `proposal created`
+When someone creates a proposal.
+
+args: proposal
+```json
+{
+  "id": 0,
+  "memo": "Some information",
+  "tx": "raw transaction hex",
+  "author": 1,
+  "authorDetails": {
+    "id": 1,
+    "name": "cosignerName"
+  },
+  "approvals": [],
+  "rejections": [],
+  "cosignerApprovals": [],
+  "cosignerRejections": [],
+  "createdAt": 1548267365,
+  "rejectedAt": null,
+  "approvedAt": null,
+  "m": 2,
+  "n": 2,
+  "statusCode": 0,
+  "statusMessage": "Proposal is in progress."
+}
+```
