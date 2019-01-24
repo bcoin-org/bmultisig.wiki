@@ -60,8 +60,8 @@ For normal wallet users you need to have `cosignerToken`.
 
 # Event Reponses
 ## `join`
-When someone joins wallet all subscribed users will get notified by `join` event
-and it will include cosigner who joined.
+When someone joins a wallet, all subscribed users will get notified by the
+`join` event and it will include the cosigner who joined.
 
 ```json
 {
@@ -98,8 +98,8 @@ When someone creates a proposal.
 ```
 
 ## `proposal approved`
-This event will be called when someone approves proposal, whether it's first signature
-or last one (which will finalize).  
+This event will be called when someone approves a proposal, whether it's
+the first signature or last one (which will finalize).  
 
 NOTE: `proposal.tx` will only be available when proposal is finalized.
 
@@ -144,7 +144,7 @@ NOTE: `proposal.tx` will only be available when proposal is finalized.
 ```
 
 ## `proposal rejected`
-This event can be emitted for couple of reasons:
+This event can be emitted for multiple reasons:
  - Other cosigner rejected proposal. (Can be partial)
  - Transaction in proposal was double spent.
  - After final approval transaction was incorrect. (verification failure)
