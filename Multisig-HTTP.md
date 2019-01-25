@@ -199,18 +199,29 @@ await client.getProposals(id, true);
 ```
 
 HTTP Response:
-```
+```json
 {
-  proposals: [{
-    name: 'proposal1',
-    tx: null,
-    author: { id: 1, name: 'cosigner2' },
-    approvals: [],
-    rejections: [],
-    m: 2,
-    n: 2,
-    statusCode: 0,
-    statusMessage: 'Proposal is in progress.'
+  "proposals": [
+  {
+    "id": 0,
+    "memo": "proposal1",
+    "tx": null,
+    "author": 1,
+    "authorDetails": {
+      "id": 1,
+      "name": "cosigner2"
+    },
+    "approvals": [],
+    "rejections": [],
+    "cosignerApprovals": [],
+    "cosignerRejections": [],
+    "createdAt": 1548414212,
+    "rejectedAt": null,
+    "approvedAt": null,
+    "m": 2,
+    "n": 2,
+    "statusCode": 0,
+    "statusMessage": "Proposal is in progress."
   }]
 }
 ```
@@ -235,17 +246,28 @@ await client.createProposal(id, name, txoptions);
 ```
 
 HTTP Response:
-```js
-{ name: 'proposal1',
-  // raw transaction
-  tx: '0100000000010149c0e7e924fd8280b7fcf52533fb71500197a6828c01aedad4cbd31611e1f3db0000000000ffffffff01b4d2f505000000001976a9149cc298fd6e5e4801d406616f053b34d0f876680488ac040000004752210241b400d9df32fc2ae2689a286e64b31f44f7ad82ff5b628bd55d4f00fdc96a412103149c51b06705a4f04d8a9adad68302bc14335f9164bebe87343849d78a1ecf5752ae00000000',
-  author: { id: 1, name: 'cosigner2' },
-  approvals: [],
-  rejections: [],
-  m: 2,
-  n: 2,
-  statusCode: 0,
-  statusMessage: 'Proposal is in progress.' }
+```json
+{
+  "id": 0,
+  "memo": "proposal1",
+  "tx": "0100000000010169143a6c8d1544eae5e9eec4a3662118d4dd29b3fa28b95a8b84e14c08658e860000000000ffffffff01b4d2f505000000001976a914120e9a58443dfbb89e564563c3652a1403fe913f88ac0400000047522102ceadb0c148424a0ca0f4a31c734a4a8c13e82bd4cdf2a06ac06dc5b2343aeb112102f1ca6bd01ebe72e882c9025558f250a6bb205092c032e923231b1dd654db383952ae00000000",
+  "author": 1,
+  "authorDetails": {
+    "id": 1,
+    "name": "cosigner2"
+  },
+  "approvals": [],
+  "rejections": [],
+  "cosignerApprovals": [],
+  "cosignerRejections": [],
+  "createdAt": 1548414389,
+  "rejectedAt": null,
+  "approvedAt": null,
+  "m": 2,
+  "n": 2,
+  "statusCode": 0,
+  "statusMessage": "Proposal is in progress."
+}
 ```
 
 
@@ -257,16 +279,28 @@ await client.getProposalInfo(id, name);
 ```
 
 HTTP Response:
-```js
-{ name: 'proposal1',
-  tx: null,
-  author: { id: 1, name: 'cosigner2' },
-  approvals: [],
-  rejections: [],
-  m: 2,
-  n: 2,
-  statusCode: 0,
-  statusMessage: 'Proposal is in progress.' }
+```json
+{
+  "id": 0,
+  "memo": "proposal1",
+  "tx": null,
+  "author": 1,
+  "authorDetails": {
+    "id": 1,
+    "name": "cosigner2"
+  },
+  "approvals": [],
+  "rejections": [],
+  "cosignerApprovals": [],
+  "cosignerRejections": [],
+  "createdAt": 1548414389,
+  "rejectedAt": null,
+  "approvedAt": null,
+  "m": 2,
+  "n": 2,
+  "statusCode": 0,
+  "statusMessage": "Proposal is in progress."
+}
 ```
 
 #### GET /multisig/:id/proposal/:name/tx
@@ -340,6 +374,7 @@ Params:
 ```js
 {
   tx: 'hex.' // signed raw transaction
+  broadcast: false // Do we want to broadcast transaction(if our approval was last once)
 }
 ```
 
@@ -348,17 +383,26 @@ await client.approveProposal(id, name, rawtx);
 ```
 
 HTTP Response:
-```
+```json
 {
-  name: 'proposal2',
-  tx: '01000000000101b264aed324908b2c0bd1e315befd5293eef0b752c312271a38b4d894665ca7ff0000000000ffffffff01b4d2f505000000001976a914ba26584893a333c9d0756eb5fdd8dcb8733aabd488ac040000483045022100ade43008ebf34f2ef3b0614e0f46ef2190e39770f63348af14cf1f2608f620ad02203104f702022e89aa7946781af55c8b1d217b73026bd362627a274683267fd16c0147522102ecda4b44c0006c4f08348f58ffd97db67758a92f46c10fdcb0142f9e77b1027f21032b57f6bb99292183af7779b5855fd099f482e0109a56d3984e29f5ac4f4c936a52ae00000000',
-  author: { id: 0, name: 'cosigner1' },
-  approvals: [ { id: 0, name: 'cosigner1' } ],
-  rejections: [],
-  m: 2,
-  n: 2,
-  statusCode: 0,
-  statusMessage: 'Proposal is in progress.'
+  "broadcasted": false,
+  "proposal": {
+    "id": 1,
+    "memo": "proposal2",
+    "tx": null,
+    "author": 0,
+    "approvals": [
+      0
+    ],
+    "rejections": [],
+    "createdAt": 1548414501,
+    "rejectedAt": null,
+    "approvedAt": null,
+    "m": 2,
+    "n": 2,
+    "statusCode": 0,
+    "statusMessage": "Proposal is in progress."
+  }
 }
 ```
 
@@ -373,16 +417,33 @@ await client.rejectProposal(id, name);
 ```
 
 HTTP Response
-```js
+```json
 {
-  name: 'proposal1',
-  tx: null,
-  author: { id: 1, name: 'cosigner2' },
-  approvals: [],
-  rejections: [ { id: 0, name: 'cosigner1' } ],
-  m: 2,
-  n: 2,
-  statusCode: 2,
-  statusMessage: 'Cosigners rejected the proposal.'
+  "id": 0,
+  "memo": "proposal1",
+  "tx": null,
+  "author": 1,
+  "authorDetails": {
+    "id": 1,
+    "name": "cosigner2"
+  },
+  "approvals": [],
+  "rejections": [
+    0
+  ],
+  "cosignerApprovals": [],
+  "cosignerRejections": [
+    {
+      "id": 0,
+      "name": "cosigner1"
+    }
+  ],
+  "createdAt": 1548414604,
+  "rejectedAt": 1548414604,
+  "approvedAt": null,
+  "m": 2,
+  "n": 2,
+  "statusCode": 2,
+  "statusMessage": "Cosigners rejected the proposal."
 }
 ```
