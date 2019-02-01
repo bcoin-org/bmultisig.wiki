@@ -87,7 +87,7 @@ Params:
 ```
 
 ```js
-await client.join('name-of-wallet', { ...options });
+await client.joinWallet('name-of-wallet', { ...options });
 ```
 
 HTTP Response
