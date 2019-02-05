@@ -271,11 +271,11 @@ HTTP Response:
 ```
 
 
-#### GET /multisig/:id/proposal/:name
-Get proposal by name. *Cosigner authentication.*
+#### GET /multisig/:id/proposal/:pid
+Get proposal by proposal id. *Cosigner authentication.*
 
 ```js
-await client.getProposalInfo(id, name);
+await client.getProposalInfo(id, pid);
 ```
 
 HTTP Response:
