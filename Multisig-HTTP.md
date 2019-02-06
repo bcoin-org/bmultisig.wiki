@@ -242,7 +242,7 @@ Params:
 ```
 
 ```js
-await client.createProposal(id, name, txoptions);
+await client.createProposal(id, txoptions);
 ```
 
 HTTP Response:
