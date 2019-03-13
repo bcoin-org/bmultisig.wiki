@@ -1,2 +1,1 @@
-Welcome to the bmultisig wiki!
-
+Wiki moved to [/docs](/bcoin-org/bmultisig/blob/master/docs)
